@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a26">
+    <meta name="description" content="Help Mona get the Christmas workshop ready with three GitHub-inspired challenges.">
+    <title>Mona Saves Christmas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="locales.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <a class="skip-link" href="#content" data-i18n="skip_content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Mona Saves Christmas, home" data-i18n-aria="brand_aria">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span data-i18n="brand">Mona Saves Christmas</span>
+      </a>
+      <label class="language-control">
+        <span data-i18n="language_label">Language</span>
+        <select id="language-select" name="language" aria-describedby="language-status">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+      <span class="season-label"><span aria-hidden="true">✦</span> <span data-i18n="season">A winter adventure</span></span>
+      <span class="visually-hidden" id="language-status" role="status" aria-live="polite"></span>
+    </header>
+
+    <main id="content">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">❄</span> <span data-i18n="hero_eyebrow">The workshop needs a hand</span></p>
+          <h1 id="hero-title" data-i18n-html="hero_title">A Christmas<br>that needs <em>your help.</em></h1>
+          <p class="hero-description" data-i18n="hero_description">
+            There is a lot to prepare at the workshop. Solve three small GitHub-inspired challenges and help get everything ready for the big night.
+          </p>
+          <button class="button button-primary" id="enter-game" type="button">
+            <span data-i18n="enter_game">Enter the game</span> <span aria-hidden="true">→</span>
+          </button>
+          <p class="hero-note" data-i18n="hero_note">A quick first challenge · No rush, play at your own pace</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-sparkle sparkle-one" aria-hidden="true">✦</div>
+          <div class="art-sparkle sparkle-two" aria-hidden="true">✧</div>
+          <div class="moon" aria-hidden="true"></div>
+          <div class="tree tree-back" aria-hidden="true"></div>
+          <div class="tree tree-front" aria-hidden="true"></div>
+          <div class="snowbank" aria-hidden="true"></div>
+          <img class="hero-mona" src="assets/mona/mona-welcome.png" alt="Mona smiles and waves in a Santa hat and winter scarf." data-i18n-alt="hero_art_alt" fetchpriority="high">
+          <span class="snow snow-one" aria-hidden="true">✳</span>
+          <span class="snow snow-two" aria-hidden="true">✳</span>
+          <span class="snow snow-three" aria-hidden="true">✳</span>
+        </div>
+        <div class="hero-bottom" aria-hidden="true">
+          <span data-i18n="hero_motto_one">MADE WITH CARE</span><span class="bottom-line"></span><span data-i18n="hero_motto_two">WITH A LITTLE MAGIC</span>
+        </div>
+      </section>
+
+      <section class="repository-shell" id="reto" aria-labelledby="repo-title">
+        <div class="repo-header">
+          <div class="repo-path"><span data-i18n="repo_path_org">mona-workshop</span><span aria-hidden="true"> / </span><strong data-i18n="repo_path_name">winter-prep</strong><span class="repo-visibility" data-i18n="repo_visibility">Public demo</span></div>
+          <h2 id="repo-title" data-i18n="repo_title">Winter workshop</h2>
+          <p data-i18n="repo_description">A fictional repository for a local, GitHub-inspired holiday challenge.</p>
+        </div>
+        <nav class="repo-navigation" role="tablist" aria-label="Repository navigation" data-i18n-aria="repo_navigation_aria">
+          <button class="repo-tab" id="tab-code" type="button" role="tab" aria-selected="false" aria-controls="repo-code-view" tabindex="-1" data-view="code"><span aria-hidden="true">⌘</span> <span data-i18n="repo_tab_code">Code</span></button>
+          <button class="repo-tab" id="tab-issues" type="button" role="tab" aria-selected="true" aria-controls="repo-issues-view" tabindex="0" data-view="issues"><span aria-hidden="true">◇</span> <span data-i18n="repo_tab_issues">Issues</span> <span class="tab-count" id="issues-count">0/3</span></button>
+          <button class="repo-tab" id="tab-pulls" type="button" role="tab" aria-selected="false" aria-controls="repo-pulls-view" tabindex="-1" data-view="pulls"><span aria-hidden="true">⑂</span> <span data-i18n="repo_tab_pulls">Pull requests</span> <span class="tab-count" id="pulls-count">0</span></button>
+          <button class="repo-tab" id="tab-actions" type="button" role="tab" aria-selected="false" aria-controls="repo-actions-view" tabindex="-1" data-view="actions"><span aria-hidden="true">▶</span> <span data-i18n="repo_tab_actions">Actions</span></button>
+        </nav>
+
+        <section class="repo-view code-view" id="repo-code-view" role="tabpanel" aria-labelledby="tab-code" hidden>
+          <div class="repo-view-heading">
+            <div><p class="eyebrow" data-i18n="code_eyebrow">REPOSITORY</p><h3 data-i18n="code_title">Workshop files</h3></div>
+            <span class="simulation-badge" data-i18n="simulation_badge">Local simulation</span>
+          </div>
+          <p class="repo-view-copy" data-i18n="code_description">The workshop plan lives in a tiny fictional project. Solve the open issues to prepare the files for review.</p>
+          <div class="file-list" aria-label="Repository files" data-i18n-aria="file_list_aria">
+            <div class="file-row file-list-heading"><span data-i18n="file_name_heading">Name</span><span data-i18n="file_update_heading">Latest change</span></div>
+            <div class="file-row"><code>workshop/tasks.yml</code><span data-i18n="file_tasks_summary">Workshop task plan</span></div>
+            <div class="file-row"><code>workshop/<span class="localized-filename" data-i18n="branch_filename">ornaments.txt</span></code><span data-i18n="file_branch_summary">Shared decorations</span></div>
+            <div class="file-row"><code>deliveries/checklist.csv</code><span data-i18n="file_delivery_summary">Packing list and checks</span></div>
+          </div>
+          <button class="button button-secondary" type="button" data-open-view="issues"><span data-i18n="open_issues">View the three issues</span> <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="repo-view issues-view" id="repo-issues-view" role="tabpanel" aria-labelledby="tab-issues">
+          <div class="repo-issue-list">
+            <div class="repo-view-heading">
+              <div><p class="eyebrow" data-i18n="issues_eyebrow">ISSUE TRACKER</p><h3 data-i18n="issues_title">Three workshop issues</h3></div>
+              <span class="simulation-badge" data-i18n="simulation_badge">Local simulation</span>
+            </div>
+            <ol class="issue-list" id="issue-list">
+              <li class="issue-item is-current" id="issue-item-1" aria-current="step">
+                <span class="issue-number">#1</span><span class="issue-list-copy"><strong data-i18n="stage_1_title">Organize the workshop</strong><small id="issue-status-1" data-i18n="issue_status_open">Open</small></span><span class="issue-state-icon" aria-hidden="true">○</span>
+              </li>
+              <li class="issue-item" id="issue-item-2">
+                <span class="issue-number">#2</span><span class="issue-list-copy"><strong data-i18n="stage_2_title">Resolve the conflict</strong><small id="issue-status-2" data-i18n="issue_status_locked">Up next</small></span><span class="issue-state-icon" aria-hidden="true">○</span>
+              </li>
+              <li class="issue-item" id="issue-item-3">
+                <span class="issue-number">#3</span><span class="issue-list-copy"><strong data-i18n="stage_3_title">Check the tests</strong><small id="issue-status-3" data-i18n="issue_status_locked">Up next</small></span><span class="issue-state-icon" aria-hidden="true">○</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="issue-detail">
+            <div class="issue-detail-topline"><span><span data-i18n="issue_number_label">Issue</span> <strong id="issue-number">#1</strong></span><span class="issue-open-status" id="current-issue-status" data-i18n="issue_status_open">Open</span></div>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow" id="challenge-eyebrow">01 · CHALLENGE 1</p>
+                <h2 id="challenge-title" tabindex="-1" aria-live="polite">Organize the workshop</h2>
+              </div>
+              <span class="challenge-tag"><span aria-hidden="true">●</span> <span data-i18n="challenge_tag">Playable challenge</span></span>
+            </div>
+            <div class="issue-labels" aria-label="Issue labels" data-i18n-aria="issue_labels_aria">
+              <span class="issue-label label-winter" data-i18n="issue_label_winter">winter-workshop</span>
+              <span class="issue-label label-puzzle" data-i18n="issue_label_puzzle">puzzle</span>
+              <span class="issue-label label-good" data-i18n="issue_label_good">good first issue</span>
+            </div>
+            <div class="pr-open-callout" id="awaiting-pr-callout" hidden>
+              <span class="callout-check" aria-hidden="true">✓</span>
+              <p data-i18n="awaiting_pr_copy">All three issues are resolved. Review the simulated pull request to finish the workshop.</p>
+              <button class="text-button" type="button" data-open-view="pulls" data-i18n="review_pull_request">Review pull request →</button>
+            </div>
+
+        <aside class="tree-progress" aria-labelledby="tree-title">
+          <div class="progress-tree" id="progress-tree" data-growth="0" role="img" aria-label="Workshop tree: 0 of 3 achievements" data-i18n-aria="tree_aria">
+            <span class="tree-star" aria-hidden="true">✦</span>
+            <span class="tree-bough bough-top" aria-hidden="true"></span>
+            <span class="tree-bough bough-middle" aria-hidden="true"></span>
+            <span class="tree-bough bough-bottom" aria-hidden="true"></span>
+            <span class="tree-trunk" aria-hidden="true"></span>
+            <span class="tree-ornament ornament-one" aria-hidden="true"></span>
+            <span class="tree-ornament ornament-two" aria-hidden="true"></span>
+            <span class="tree-ornament ornament-three" aria-hidden="true"></span>
+          </div>
+          <div class="tree-progress-copy">
+            <p class="eyebrow" data-i18n="tree_eyebrow">WORKSHOP PROGRESS</p>
+            <h3 id="tree-title" data-i18n="tree_title">One achievement, one more light</h3>
+            <p id="tree-progress-label" role="status" aria-live="polite">0 of 3 challenges completed</p>
+          </div>
+          <div class="progress-actions">
+            <p class="storage-status" id="storage-status" role="status" aria-live="polite">Progress is saved in this browser.</p>
+            <button class="reset-button" id="reset-progress" type="button" data-i18n="reset_progress">Reset progress</button>
+          </div>
+          <div class="achievement-dots" id="achievement-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </aside>
+
+        <div class="challenge-card">
+          <div class="issue-description">
+            <span class="issue-description-icon" aria-hidden="true">▤</span>
+            <p id="issue-description" data-i18n="issue_description_1">The workshop plan is missing a safe task order. Follow the dependency clues and put every task before the work that depends on it.</p>
+          </div>
+          <div class="challenge-intro" id="challenge-intro">
+            <div class="intro-icon" aria-hidden="true">⌘</div>
+            <div class="intro-copy">
+              <h3 id="intro-title">Everything in its own time</h3>
+              <p id="intro-copy">Before the workshop opens, five tasks need to be put in order. Some depend on others: choose what can happen next and follow the clues.</p>
+              <button class="button button-secondary" id="start-challenge" type="button">
+                <span data-i18n="start_challenge">Start challenge</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <img class="stage-art intro-stage-art" id="intro-stage-art" src="assets/mona/mona-tasks.png" alt="Mona thoughtfully reviews a task list." loading="lazy">
+          </div>
+
+          <div class="game-panel" id="game-panel" hidden>
+            <div class="stage-layout">
+              <div class="stage-content">
+                <p class="game-topline" id="step-label" data-i18n="task_count_label">5 tasks to arrange</p>
+                <p class="game-instruction" data-i18n="task_order_instruction">Drag the workshop tasks into a valid order. You can also move a focused task with the buttons or arrow keys.</p>
+                <p class="puzzle-hint" data-i18n="task_order_hint">Hint: write requests first; the branch and materials can happen in either order. Both must be ready before review, then integrate the plan.</p>
+                <ol class="task-order-list" id="task-order-list" aria-label="Tasks to put in order" data-i18n-aria="task_order_aria"></ol>
+                <div class="puzzle-actions">
+                  <button class="button button-secondary puzzle-check" id="check-task-order" type="button" data-i18n="check_task_order">Check my order</button>
+                  <button class="text-button puzzle-reset" id="reset-task-order" type="button" data-i18n="reset_task_order">Shuffle tasks</button>
+                </div>
+                <p class="live-message" id="game-message" role="status" aria-live="polite"></p>
+              </div>
+              <img class="stage-art active-stage-art" id="task-stage-art" src="assets/mona/mona-tasks.png" alt="Mona thoughtfully reviews a task list." loading="lazy">
+            </div>
+          </div>
+
+          <div class="branch-panel activity-panel" id="branch-panel" hidden>
+            <div class="stage-layout">
+              <div class="stage-content">
+                <p class="activity-prompt"><span data-i18n="branch_prompt">Two branches have updates for</span> <code data-i18n="branch_filename">ornaments.txt</code><span data-i18n="branch_prompt_end">. Keep the compatible decorations and leave out the duplicate:</span></p>
+                <div class="branch-diffs">
+                  <article class="branch-diff">
+                    <h4><span class="branch-dot main-dot" aria-hidden="true"></span> <span data-i18n="main_branch">Main branch</span></h4>
+                    <p><span data-i18n="decoration">Decoration:</span> <strong data-i18n="golden_garlands">golden garlands</strong></p>
+                  </article>
+                  <article class="branch-diff">
+                    <h4><span class="branch-dot feature-dot" aria-hidden="true"></span> <span data-i18n="feature_branch">stars-lights branch</span></h4>
+                    <p><span data-i18n="decoration">Decoration:</span> <strong data-i18n="star_lights">star lights</strong></p>
+                  </article>
+                </div>
+                <p class="puzzle-hint" data-i18n="branch_hint">Hint: both branches add different decorations, so keep both additions. Avoid repeating the same decoration.</p>
+                <fieldset class="branch-resolution">
+                  <legend class="choice-label" data-i18n="branch_question">Select every change to keep in the resolved file:</legend>
+                  <label class="branch-option">
+                    <input type="checkbox" name="branch-change" value="garlands">
+                    <span><strong data-i18n="branch_keep_garlands">Keep the golden garlands</strong><small data-i18n="branch_keep_garlands_detail">Added by the main branch</small></span>
+                  </label>
+                  <label class="branch-option">
+                    <input type="checkbox" name="branch-change" value="star-lights">
+                    <span><strong data-i18n="branch_keep_stars">Keep the star lights</strong><small data-i18n="branch_keep_stars_detail">Added by the stars-lights branch</small></span>
+                  </label>
+                  <label class="branch-option">
+                    <input type="checkbox" name="branch-change" value="duplicate-garlands">
+                    <span><strong data-i18n="branch_keep_duplicate">Add a second line of golden garlands</strong><small data-i18n="branch_keep_duplicate_detail">This repeats an existing decoration</small></span>
+                  </label>
+                </fieldset>
+                <div class="puzzle-actions">
+                  <button class="button button-secondary puzzle-check" id="check-branch-resolution" type="button" data-i18n="check_branch_resolution">Check the merge</button>
+                </div>
+                <p class="live-message" id="branch-message" role="status" aria-live="polite"></p>
+              </div>
+              <img class="stage-art active-stage-art" src="assets/mona/mona-branchs.png" alt="Mona uses a magnifying glass to compare changes in two branches." loading="lazy">
+            </div>
+          </div>
+
+          <div class="tests-panel activity-panel" id="tests-panel" hidden>
+            <div class="stage-layout">
+              <div class="stage-content">
+                <p class="activity-prompt" data-i18n="delivery_prompt">Mona checked the workshop deliveries against the packing list. Find the row where the packed amount does not match the request.</p>
+                <p class="puzzle-hint" data-i18n="delivery_hint">Hint: compare each packed quantity with the expected quantity. Select the mismatched row to inspect it.</p>
+                <div class="delivery-table-wrap">
+                  <table class="delivery-table">
+                    <caption data-i18n="delivery_table_caption">Workshop delivery check</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="delivery_item_heading">Supply</th>
+                        <th scope="col" data-i18n="delivery_expected_heading">Requested</th>
+                        <th scope="col" data-i18n="delivery_packed_heading">Packed</th>
+                        <th scope="col"><span class="visually-hidden" data-i18n="delivery_action_heading">Inspect</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" data-i18n="delivery_cards">Gift cards</th>
+                        <td>4</td><td>4</td>
+                        <td><label class="delivery-select"><input type="radio" name="delivery-row" value="cards"><span class="visually-hidden" data-i18n="delivery_inspect">Inspect row</span></label></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" data-i18n="delivery_garlands">Golden garlands</th>
+                        <td>2</td><td>2</td>
+                        <td><label class="delivery-select"><input type="radio" name="delivery-row" value="garlands"><span class="visually-hidden" data-i18n="delivery_inspect">Inspect row</span></label></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" data-i18n="delivery_ribbons">Ribbons</th>
+                        <td>5</td><td>3</td>
+                        <td><label class="delivery-select"><input type="radio" name="delivery-row" value="ribbons"><span class="visually-hidden" data-i18n="delivery_inspect">Inspect row</span></label></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" data-i18n="delivery_tags">Gift tags</th>
+                        <td>6</td><td>6</td>
+                        <td><label class="delivery-select"><input type="radio" name="delivery-row" value="tags"><span class="visually-hidden" data-i18n="delivery_inspect">Inspect row</span></label></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="live-message" id="delivery-message" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="end-panel" id="end-panel" hidden aria-live="polite">
+            <img class="feedback-art" id="feedback-art" alt="" aria-hidden="true" hidden>
+            <span class="end-icon" id="end-icon" aria-hidden="true">✦</span>
+            <h3 id="end-title"></h3>
+            <p id="end-copy"></p>
+            <p class="end-detail" id="end-detail" hidden></p>
+            <button class="button button-secondary" id="retry-challenge" type="button">Try again</button>
+            <button class="button button-primary next-button" id="next-challenge" type="button" hidden><span id="next-label">Continue</span> <span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" id="open-postcard" type="button" data-i18n="open_postcard" hidden>View postcard</button>
+          </div>
+        </div>
+
+        <p class="challenge-footnote"><span aria-hidden="true">✳</span> <span data-i18n="challenge_footnote">Every challenge adds another light to the workshop tree.</span></p>
+          </div>
+        </section>
+
+        <section class="repo-view pull-view" id="repo-pulls-view" role="tabpanel" aria-labelledby="tab-pulls" hidden>
+          <div class="repo-view-heading">
+            <div><p class="eyebrow" data-i18n="pulls_eyebrow">PULL REQUESTS</p><h3 data-i18n="pulls_title">Review the workshop changes</h3></div>
+            <span class="simulation-badge" data-i18n="simulation_badge">Local simulation</span>
+          </div>
+          <div class="pull-request-empty" id="pull-request-empty">
+            <span class="empty-state-icon" aria-hidden="true">⑂</span>
+            <h4 data-i18n="pulls_empty_title">No pull request yet</h4>
+            <p data-i18n="pulls_empty_copy">Close all three issues first. Then your prepared workshop changes will appear here for a final review.</p>
+            <button class="button button-secondary" type="button" data-open-view="issues" data-i18n="return_to_issues">Return to issues</button>
+          </div>
+          <div class="pull-request-review" id="pull-request-review" hidden>
+            <div class="pr-title-row"><span class="pr-merge-icon" aria-hidden="true">⑂</span><div><h4 data-i18n="pr_title">Prepare the workshop for Christmas</h4><p><strong data-i18n="pr_author">You</strong> <span id="pr-summary" data-i18n="pr_summary">propose to merge</span> <code>holiday-prep</code> <span data-i18n="pr_into">into</span> <code>main</code></p></div></div>
+            <div class="pr-ready-banner" id="pr-ready-banner"><span aria-hidden="true">✓</span> <span data-i18n="pr_ready_banner">All three issues are resolved. The workshop checks are passing.</span></div>
+            <div class="pr-layout">
+              <section class="pr-diff-section" aria-labelledby="pr-diff-title">
+                <div class="pr-section-heading"><h4 id="pr-diff-title" data-i18n="pr_diff_title">Proposed changes</h4><span class="diff-count" data-i18n="pr_diff_count">3 files changed</span></div>
+                <div class="diff-card">
+                  <div class="diff-file"><span aria-hidden="true">▤</span> <code>workshop/tasks.yml</code></div>
+                  <pre><span class="diff-context">  setup: requests</span>
+<span class="diff-add">+ branch: workshop-plan</span>
+<span class="diff-add">+ materials: distribute</span>
+<span class="diff-add">+ review: required</span>
+<span class="diff-add">+ merge: after-review</span></pre>
+                  <div class="diff-file"><span aria-hidden="true">▤</span> <code>workshop/<span class="localized-filename" data-i18n="branch_filename">ornaments.txt</span></code></div>
+                  <pre><span class="diff-add">+ <span data-i18n="golden_garlands">golden garlands</span></span>
+<span class="diff-add">+ <span data-i18n="star_lights">star lights</span></span></pre>
+                  <div class="diff-file"><span aria-hidden="true">▤</span> <code>deliveries/checklist.csv</code></div>
+                  <pre><span class="diff-context">  item,expected,packed</span>
+<span class="diff-add">+ <span data-i18n="delivery_ribbons">Ribbons</span>,5,5</span></pre>
+                </div>
+              </section>
+              <section class="pr-checks-section" aria-labelledby="pr-checks-title">
+                <div class="pr-section-heading"><h4 id="pr-checks-title" data-i18n="pr_checks_title">Checks</h4><span class="check-count" id="pr-check-count" data-i18n="checks_passed_count">3 passed</span></div>
+                <ul class="check-list">
+                  <li><span class="check-status-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_dependencies">Task dependencies</strong><small data-i18n="check_status_passed">Passed locally</small></span></li>
+                  <li><span class="check-status-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_conflict">Branch conflict</strong><small data-i18n="check_status_passed">Passed locally</small></span></li>
+                  <li><span class="check-status-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_deliveries">Delivery tests</strong><small data-i18n="check_status_passed">Passed locally</small></span></li>
+                </ul>
+                <p class="local-check-note" data-i18n="checks_local_note">These are simulated checks based on your completed puzzles. No remote service was contacted.</p>
+              </section>
+            </div>
+            <div class="merge-row">
+              <p id="merge-status" role="status" aria-live="polite" data-i18n="merge_ready_note">Ready to merge after your review.</p>
+              <button class="button button-secondary" id="open-postcard-from-pr" type="button" data-i18n="open_postcard" hidden>View postcard</button>
+              <button class="button button-primary merge-button" id="merge-pull-request" type="button"><span data-i18n="merge_button">Merge pull request</span> <span aria-hidden="true">✓</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="repo-view actions-view" id="repo-actions-view" role="tabpanel" aria-labelledby="tab-actions" hidden>
+          <div class="repo-view-heading">
+            <div><p class="eyebrow" data-i18n="actions_eyebrow">AUTOMATION</p><h3 data-i18n="actions_title">Workshop checks</h3></div>
+            <span class="simulation-badge" data-i18n="simulation_badge">Local simulation</span>
+          </div>
+          <p class="repo-view-copy" data-i18n="actions_description">A small local workflow will report its checks after all three issue puzzles are complete.</p>
+          <ul class="workflow-list">
+            <li><span class="workflow-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_dependencies">Task dependencies</strong><small id="workflow-status-1" data-i18n="workflow_waiting">Waiting for issue #1</small></span></li>
+            <li><span class="workflow-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_conflict">Branch conflict</strong><small id="workflow-status-2" data-i18n="workflow_waiting">Waiting for issue #2</small></span></li>
+            <li><span class="workflow-icon" aria-hidden="true">✓</span><span><strong data-i18n="check_deliveries">Delivery tests</strong><small id="workflow-status-3" data-i18n="workflow_waiting">Waiting for issue #3</small></span></li>
+          </ul>
+          <p class="local-check-note" data-i18n="checks_local_note">These are simulated checks based on your completed puzzles. No remote service was contacted.</p>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="postcard-dialog" id="postcard-dialog" aria-labelledby="postcard-title" aria-describedby="postcard-note" aria-modal="true">
+      <section class="postcard-panel" id="postcard-panel">
+        <div class="postcard-heading">
+          <div>
+            <p class="eyebrow" data-i18n="postcard_eyebrow">WORKSHOP KEEPSAKE</p>
+            <h2 id="postcard-title" data-i18n="postcard_title">Your holiday postcard</h2>
+          </div>
+          <button class="postcard-close" id="close-postcard" type="button" data-i18n-aria="close_postcard_aria" aria-label="Close postcard"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="postcard-preview" role="img" aria-label="Holiday postcard with a lit tree, a festive greeting, and Mona smiling with a gift." data-i18n-aria="postcard_aria">
+          <img class="postcard-base" src="postal.svg" alt="">
+          <img class="postcard-mona" src="assets/mona/mona-final.png" alt="" aria-hidden="true">
+        </div>
+        <p class="download-status" id="download-status" role="status" aria-live="polite">Preparing your postcard…</p>
+        <a class="button button-secondary download-button" id="download-postcard" download="mona-saves-christmas-postcard.png" aria-disabled="true" tabindex="-1">
+          <span id="download-label">Preparing postcard…</span> <span aria-hidden="true">↓</span>
+        </a>
+        <label class="caption-label" for="caption-text" data-i18n="caption_label">Caption for X</label>
+        <textarea id="caption-text" rows="3" readonly>Our workshop tree is shining! I completed the dependency, branching, and testing challenges in Mona Saves Christmas. #CopilotFusionSweepstakes</textarea>
+        <a class="button button-secondary share-button" id="share-on-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="share_on_x">Share on X</span> <span aria-hidden="true">↗</span>
+        </a>
+        <p class="postcard-note" id="postcard-note" data-i18n="postcard_note">X cannot attach this postcard from the compose window. Download the postcard first, then attach it manually. Nothing is posted automatically.</p>
+      </section>
+    </dialog>
+
+    <footer class="site-footer">
+      <span data-i18n="brand">Mona Saves Christmas</span>
+      <span data-i18n="footer_note">A little adventure made to share.</span>
+    </footer>
+  </body>
+</html>
